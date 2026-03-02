@@ -1,16 +1,19 @@
 /*
 Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-
 */
 package cmd
 
 import (
 	"os"
 
+	"fmt"
+
 	"github.com/spf13/cobra"
+
+	"github.com/Aungheinminn/formatted-commits/internal"
+
+	"github.com/Aungheinminn/formatted-commits/internal/gitutils"
 )
-
-
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
@@ -24,7 +27,15 @@ This application is a tool to generate the needed files
 to quickly create a Cobra application.`,
 	// Uncomment the following line if your bare application
 	// has an action associated with it:
-	// Run: func(cmd *cobra.Command, args []string) { },
+	Run: func(cmd *cobra.Command, args []string) {
+		path, err := internal.GetFilePath("")
+
+		gitutils.GetCommits(path)
+		if err != nil {
+			fmt.Println(err)
+		}
+		fmt.Println(path)
+	},
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -47,5 +58,3 @@ func init() {
 	// when this action is called directly.
 	rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
 }
-
-
