@@ -6,22 +6,31 @@ import (
 	"github.com/go-git/go-git/v5/plumbing"
 )
 
-func GetCommitByHash(path string, hash string) {
+func GetCommitByHash(path string, hash string) string {
 	repo, err := git.PlainOpen(path)
 	if err != nil {
-		return
+		return ""
 	}
 	commit, err := repo.CommitObject(plumbing.NewHash(hash))
 
 	if err != nil {
 		fmt.Println("no commit found")
+		return ""
 	}
 
-	result, err := commit.Patch(commit)
+	parent, err := commit.Parent(0)
+	if err != nil {
+		fmt.Println("no parent found")
+		return ""
+	}
+
+	result, err := parent.Patch(commit)
 
 	if err != nil {
 		fmt.Println("no diff found")
+		return ""
 	}
-	fmt.Println(result.String())
+	// fmt.Println(result.String())
+	return result.String()
 
 }

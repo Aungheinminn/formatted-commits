@@ -9,10 +9,6 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-
-	"github.com/Aungheinminn/formatted-commits/internal"
-
-	"github.com/Aungheinminn/formatted-commits/internal/gitutils"
 )
 
 // rootCmd represents the base command when called without any subcommands
@@ -28,14 +24,7 @@ to quickly create a Cobra application.`,
 	// Uncomment the following line if your bare application
 	// has an action associated with it:
 	Run: func(cmd *cobra.Command, args []string) {
-		path, err := internal.GetFilePath("")
-
-		gitutils.GetCommits(path)
-		// gitutils.GetCommitByHash(path, "6dcb09b5b57875f334f61aebed695e2e4193db5e")
-		if err != nil {
-			fmt.Println(err)
-		}
-		fmt.Println(path)
+		fmt.Println("formatted-commits called")
 	},
 }
 
