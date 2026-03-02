@@ -16,12 +16,19 @@ func GetCommits(path string) {
 	cIter, _ := repo.Log(&git.LogOptions{From: ref.Hash()})
 
 	err = cIter.ForEach(func(c *object.Commit) error {
-		fmt.Println(c)
+		parent, err := c.Parent(0)
+		if err != nil {
+			return nil
+		}
+		result, err := parent.Patch(c)
+		if err != nil {
+			return nil
+		}
+		fmt.Println(result.String())
 		return nil
 	})
 
 	if err != nil {
-
 		fmt.Printf("Error iterating commits: %v\n", err)
 	}
 

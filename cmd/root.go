@@ -31,6 +31,7 @@ to quickly create a Cobra application.`,
 		path, err := internal.GetFilePath("")
 
 		gitutils.GetCommits(path)
+		// gitutils.GetCommitByHash(path, "6dcb09b5b57875f334f61aebed695e2e4193db5e")
 		if err != nil {
 			fmt.Println(err)
 		}
