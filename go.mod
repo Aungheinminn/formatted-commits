@@ -4,6 +4,7 @@ go 1.25.7
 
 require (
 	github.com/go-git/go-git/v5 v5.17.0
+	github.com/revrost/go-openrouter v1.1.7
 	github.com/spf13/cobra v1.10.2
 )
 

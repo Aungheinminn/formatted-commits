@@ -6,15 +6,26 @@ package cmd
 import (
 	"fmt"
 
+	"encoding/json"
+
 	"github.com/spf13/cobra"
 
 	"github.com/Aungheinminn/formatted-commits/internal"
 
 	"github.com/Aungheinminn/formatted-commits/internal/gitutils"
+
+	"github.com/Aungheinminn/formatted-commits/internal/openrouter"
+
+	openrouterlib "github.com/revrost/go-openrouter"
 )
+
+type OpenrouterRes struct {
+	Tasks []string `json:"tasks"`
+}
 
 var path string
 var hash string
+var data OpenrouterRes
 
 // spotCmd represents the spot command
 var spotCmd = &cobra.Command{
@@ -38,7 +49,27 @@ to quickly create a Cobra application.`,
 		if err != nil {
 			fmt.Println(err)
 		}
-		fmt.Println(path, commit)
+
+		openrouterKey := openrouter.GetApiKey("")
+
+		response, chatErr := openrouter.ChatCompletion(openrouterKey, []openrouterlib.ChatCompletionMessage{
+			openrouterlib.SystemMessage(openrouter.SystemPrompt),
+			openrouterlib.UserMessage(commit),
+		})
+		if chatErr != nil {
+			fmt.Println(chatErr)
+		}
+		unmarshalErr := json.Unmarshal([]byte(response.Choices[0].Message.Content.Text), &data)
+
+		if unmarshalErr != nil {
+			fmt.Println(unmarshalErr)
+		}
+
+		// fmt.Printf("%+v\n", data)
+		for _, task := range data.Tasks {
+			fmt.Println(task)
+		}
+
 	},
 }
 
