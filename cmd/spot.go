@@ -16,6 +16,8 @@ import (
 
 	"github.com/Aungheinminn/formatted-commits/internal/openrouter"
 
+	"github.com/Aungheinminn/formatted-commits/internal/config"
+
 	openrouterlib "github.com/revrost/go-openrouter"
 )
 
@@ -26,6 +28,7 @@ type OpenrouterRes struct {
 var path string
 var hash string
 var data OpenrouterRes
+var spotApiKey string
 
 // spotCmd represents the spot command
 var spotCmd = &cobra.Command{
@@ -38,7 +41,15 @@ Cobra is a CLI library for Go that empowers applications.
 This application is a tool to generate the needed files
 to quickly create a Cobra application.`,
 	Run: func(cmd *cobra.Command, args []string) {
+
 		path, err := internal.GetFilePath("")
+
+		var openrouterKey string
+		if spotApiKey != "" {
+			openrouterKey = spotApiKey
+		} else {
+			openrouterKey = config.GetKeyring()
+		}
 
 		if hash == "" {
 			fmt.Println("hash is required")
@@ -49,8 +60,6 @@ to quickly create a Cobra application.`,
 		if err != nil {
 			fmt.Println(err)
 		}
-
-		openrouterKey := openrouter.GetApiKey("")
 
 		response, chatErr := openrouter.ChatCompletion(openrouterKey, []openrouterlib.ChatCompletionMessage{
 			openrouterlib.SystemMessage(openrouter.SystemPrompt),
@@ -78,4 +87,5 @@ func init() {
 
 	spotCmd.Flags().StringVarP(&hash, "hash", "c", "", "commit hash")
 	spotCmd.Flags().StringVarP(&path, "path", "p", "", "path")
+	spotCmd.Flags().StringVarP(&spotApiKey, "api-key", "k", "", "openrouter api-key")
 }
